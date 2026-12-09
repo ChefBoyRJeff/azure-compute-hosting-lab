@@ -1,0 +1,44 @@
+Read-only check, run with a scratch script (az CLI, signed in as me) before the docs rewrite. Nothing was changed.
+IDs and e-mail addresses are masked. The App Service plan and function app in section 2 belong to my Larkspur edge
+platform (rg-lark-edge-integration), not to this lab.
+
+=== Compute hosting lab read-only check, 12-09-2026 12:03:06 PM EST ===
+repo 7f4e0ef on main; subscription: AZ104_PracticeSubscription
+
+--- 1. Resource groups the labs used ---
+  rg-compute-lab: gone
+  rg-compute-lab-move: gone
+
+--- 2. Compute and hosting resources anywhere in the subscription ---
+  App Service plans: 1 (asp-lark-edge-receiver in rg-lark-edge-integration)
+  Web apps and function apps: 1 (func-lark-rx-cqcbbxgapai5s in rg-lark-edge-integration)
+  Container registries: 0
+  Container instances: 0
+  Container Apps environments: 0
+  Container apps: 0
+  VM scale sets: 0
+  Availability sets: 0
+  Virtual machines: 0
+  SSH key resources: 0
+  Snapshots: 0
+  Autoscale settings: 0
+  Disks named *lab6* or in the labs' groups: 0
+
+--- 3. Budgets ---
+  5 budgets: budget-az104-lab, budget-larkspur-edge-backup, budget-larkspur-edge-integration, budget-larkspur-ops, budget-larkspur-platform
+  budget-compute-hosting-lab: gone
+
+--- 4. EncryptionAtHost feature (Lab 6 registered it and kept it) ---
+  Microsoft.Compute/EncryptionAtHost: Registered
+
+--- 5. Actual cost for the two groups, 10-01-2026 to today (Cost Management data lags about a day) ---
+  rg-compute-lab / Azure App Service: 0.23 USD
+  rg-compute-lab / Bandwidth: 0.00 USD
+  rg-compute-lab / Container Instances: 0.00 USD
+  rg-compute-lab / Container Registry: 0.02 USD
+  rg-compute-lab / Storage: 0.03 USD
+  rg-compute-lab / Virtual Machines: 0.06 USD
+  rg-compute-lab / Virtual Network: 0.03 USD
+  total for the two groups: 0.38
+
+DONE cmp-check
