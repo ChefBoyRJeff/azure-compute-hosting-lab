@@ -1,0 +1,49 @@
+Excerpt from the AZ-104 gap session scripts (12-11/12-2026, rg-az104-gaps). Sections copied unchanged; subscription IDs, the synced user and other IDs masked.
+
+=== AZ-104 gap session teardown, 12-12-2026 10:21:35 AM EST ===
+--- 2. Delete the VMs (NICs and OS disks are deleted with them) (10:22:43 AM) ---
+  vm-web deleted from rg-az104-gaps in 13 s
+  vm-ops deleted from rg-az104-gaps in 12 s
+  vm-client deleted from rg-az104-gaps-moved in 13 s
+
+--- 3. Delete everything else except rsv-gaps and the storage account (10:23:24 AM) ---
+  pass 1: 15 resources to delete
+    Web/sites app-gaps-occckothgymqw: deleted
+    Web/serverFarms asp-gaps-westus3: deleted
+    AlertsManagement/actionRules apr-gaps-backup-to-email: deleted
+    AlertsManagement/actionRules apr-gaps-maintenance: deleted
+    Insights/activityLogAlerts alert-gaps-vm-restart: deleted
+    Insights/activityLogAlerts alert-gaps-vm-restart-control: deleted
+    Insights/dataCollectionRules dcr-vminsights-gaps: deleted
+    Network/publicIPAddresses pip-vm-ops: deleted
+    Network/virtualNetworks vnet-gaps-ops: deleted
+    Network/virtualNetworks vnet-gaps-app: not yet: ERROR: Some resources failed to be deleted (run with `--verbose` for more information):
+    Network/networkSecurityGroups nsg-gaps-ops: deleted
+    Network/networkSecurityGroups nsg-gaps-app: not yet: ERROR: Some resources failed to be deleted (run with `--verbose` for more information):
+    Network/networkSecurityGroups nsg-arm-gaps: deleted
+    Network/applicationSecurityGroups asg-web: not yet: ERROR: Some resources failed to be deleted (run with `--verbose` for more information):
+    Network/applicationSecurityGroups asg-clients: not yet: ERROR: Some resources failed to be deleted (run with `--verbose` for more information):
+  pass 2: 4 resources to delete
+    Network/virtualNetworks vnet-gaps-app: not yet: ERROR: Some resources failed to be deleted (run with `--verbose` for more information):
+    Network/networkSecurityGroups nsg-gaps-app: not yet: ERROR: Some resources failed to be deleted (run with `--verbose` for more information):
+    Network/applicationSecurityGroups asg-web: not yet: ERROR: Some resources failed to be deleted (run with `--verbose` for more information):
+    Network/applicationSecurityGroups asg-clients: not yet: ERROR: Some resources failed to be deleted (run with `--verbose` for more information):
+  rg-az104-gaps-moved holds 1 resources: nic-vm-client; deleting the group
+
+--- 4. What is left (10:26:05 AM) ---
+  rg-az104-gaps (6 resources): stgapsoccckothgymqw (Storage/storageAccounts), asg-web (Network/applicationSecurityGroups), asg-clients (Network/applicationSecurityGroups), nsg-gaps-app (Network/networkSecurityGroups), vnet-gaps-app (Network/virtualNetworks), rsv-gaps (RecoveryServices/vaults)
+  rg-az104-gaps-moved exists: false
+  instant-restore snapshot collections for vm-ops: 1 (AzureBackup_vm-ops_925049919452939829 in AzureBackupRG_eastus_1)
+  RESULT: unexpected leftovers: asg-web, asg-clients, nsg-gaps-app, vnet-gaps-app
+
+DONE gap-teardown
+
+=== AZ-104 gap session cleanup, 12-12-2026 10:31:34 AM EST ===
+  vnet-gaps-app: deleted
+  nsg-gaps-app: deleted
+  asg-web: deleted
+  asg-clients: deleted
+  rg-az104-gaps now holds: rsv-gaps
+  RESULT: only rsv-gaps remains
+
+DONE gap-cleanup

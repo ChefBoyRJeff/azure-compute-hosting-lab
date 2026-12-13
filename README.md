@@ -63,6 +63,11 @@ Two B1s VMs in an availability set landed in fault and update domains FD0/UD0 an
 
 I snapshotted a mounted data disk, expanded it online from 4 to 8 GiB (the guest needed a rescan, `growpart` and `resize2fs`), and restored the snapshot to the other VM with a matching checksum. Encryption at host needed the VM deallocated. A Custom Script Extension with a missing prerequisite failed while the VM still reported Succeeded and Running, and only the instance view had the stderr ([RCA-006](docs/rca/rca-006-custom-script-extension-failure.md)).
 
+## VM move and App Service backup (AZ-104 gap session)
+I moved a running VM, its disk and its NIC to another resource group without its VNet. It took 277 seconds, the VM didn't restart, and traffic kept flowing. I had expected the move to be refused. A B1 web app was backed up to a storage container and restored over a changed version: v1 was back 130 seconds after the restore started, app settings included. The first backup failed because `az` on Windows cut the SAS URL at its first `&` ([RCA-007](docs/rca/rca-007-az-cmd-ampersand.md)), and in teardown the moved VM's NIC survived its VM and blocked four other deletes ([RCA-008](docs/rca/rca-008-moved-vm-nic-left-behind.md)).
+
+Details: [docs/labs/vm-move-and-app-backup.md](docs/labs/vm-move-and-app-backup.md).
+
 ## When to choose which
 
 | Need | Choice | What I saw |
@@ -90,10 +95,11 @@ App Service ran HTTPS only, TLS 1.2 and FTPS only, with basic auth disabled. The
 | `infra/main.bicep`, `main.bicepparam` | App Service: plan, app, slot, settings, autoscale |
 | `infra/m2.bicep`, `m2.bicepparam` | Containers: registry, identity and AcrPull, environment, container app |
 | `infra/lab6/vms.bicep` | Lab 6: availability set, VNet, NSGs, NICs, data disk and two VMs |
+| `infra/az104-gaps/webapp.bicep` | AZ-104 gap session: the B1 web app used for the backup and restore test |
 | `infra/budget.bicep`, `budget.example.bicepparam` | $5 budget; the real alert email lives in a gitignored local file |
 | `app/`, `container/` | The test web app (version, slot and instance; health check) and the container app (`/health`, `/slow`) |
 | `docs/labs/` | One page per lab |
-| `docs/rca/` | Six root cause reports |
+| `docs/rca/` | Eight root cause reports |
 | `docs/runbooks/` | [Deploy and tear down](docs/runbooks/deploy-and-teardown.md) |
 | `docs/` | The original [plan](docs/plan.md) and the [interview guide](docs/interview-guide.md) |
 | `docs/evidence/` | Sanitized command output for every lab |
