@@ -1,0 +1,10 @@
+Excerpt from the AZ-104 gap session scripts (12-11/12-2026, rg-az104-gaps). Sections copied unchanged; subscription IDs, the synced user and other IDs masked.
+
+=== AZ-104 gap session tests, 12-11-2026 11:37:12 AM EST ===
+--- B. Move vm-client to another resource group (11:38:34 AM) ---
+  vm-client boot time before the move: 2026-12-11 15:30:28
+  B1 move only the VM, its OS disk and its NIC (3 resources)
+    move finished in 277 s
+  now in rg-az104-gaps-moved: nic-vm-client, osdisk-vm-client, vm-client
+  vm-client after the move: VM running; boot time 2026-12-11 15:30:28 (same as before = not restarted: True)
+  vm-client -> vm-web:8080 after the move (expect http=200): http=200 exit=0

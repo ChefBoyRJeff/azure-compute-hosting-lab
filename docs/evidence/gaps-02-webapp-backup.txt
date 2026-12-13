@@ -1,0 +1,33 @@
+Excerpt from the AZ-104 gap session scripts (12-11/12-2026, rg-az104-gaps). Sections copied unchanged; subscription IDs, the synced user and other IDs masked.
+
+=== AZ-104 gap session build, 12-11-2026 10:29:18 AM EST ===
+--- 5. Web app (webapp.bicep) (10:35:58 AM) ---
+  deploy in eastus failed: az deployment group create failed: ERROR: {"code": "InvalidTemplateDeployment", "message": "The template deployment 'gaps-webapp-eastus' is not valid according to the validation procedure. The following resource provider(s) - 'Microsoft.Web/serverFarms (2024-04-01)' reported preflight validation errors. Tracking id is '<guid>'. See inner errors for details."} | Inner Errors: 
+  deploy in westus3: Succeeded; app app-gaps-occckothgymqw
+  GET https://<app-host>/ -> error: The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.
+
+=== AZ-104 gap session tests, 12-11-2026 11:37:12 AM EST ===
+--- G. App Service backup and restore (11:46:23 AM) ---
+  v1 deployed (westus3): marker.txt = v1; GAP_MARKER = v1
+  section failed: az webapp config backup failed: { |   "backupId": 17,
+
+--- Portal screenshots to take now (Jeff) ---
+  1. Monitor > Insights > Virtual Machines > Performance, vm-ops selected (VM insights)
+  2. Monitor > Insights > Storage accounts > stgapsoccckothgymqw (Storage insights)
+  3. Monitor > Insights > Networks > Topology, rg-az104-gaps-moved and rg-hubspoke-lab (Network insights)
+  4. rsv-gaps > Alerts (or Resiliency > Alerts) after teardown, for the Delete Backup Data alert
+
+DONE gap-test
+
+=== AZ-104 gap session tests, rerun of failed parts, 12-11-2026 12:56:03 PM EST ===
+--- G. App Service backup and restore (01:00:41 PM) ---
+  existing backup 17: Failed; blob app-gaps-occckothgymqw_202612111648.zip; Storage access failed. The remote server returned an error: (409) Conflict.. Please delete and recreate backup schedule to mitigate.
+  current state: marker.txt = v1; GAP_MARKER = v1
+  backup gap-backup-2 started: id 18, status Created
+  backup 18: Succeeded in 22 s; size 26725 bytes; blob gap-backup-2.zip; 
+  changed to v2: marker.txt = v2; GAP_MARKER = v2
+  restore command returned after 66 s; waiting for v1 to come back (up to 15 min)
+  after restore: marker.txt = v1; GAP_MARKER = v1; time from restore start to v1 served: 130 s
+  RESULT: PASS, files and app settings both back to v1
+
+DONE gap-test2
